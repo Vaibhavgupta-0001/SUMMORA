@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Summarise Your Text | SUMMORA</title>
+
+    <meta name="description"
+        content="Generate abstractive and extractive summaries of your text using SUMMORA.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Workspace navigation -->
+    <header class="header">
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                <img src="images/logo.svg" alt="Summora logo">
+                SUMMORA
+            </a>
+
+            <div class="workspace-nav">
+                <a href="index.html" class="back-home">
+                    ← Back to Home
+                </a>
+
+                <button class="theme-toggle" id="themeToggle"
+                    aria-label="Switch colour theme">
+                    <span class="theme-icon">☼</span>
+                </button>
+            </div>
+
+        </nav>
+    </header>
+
+
+    <main class="workspace">
+
+        <!-- Workspace introduction -->
+        <section class="workspace-heading">
+
+            <span class="section-tag">THE SUMMORA WORKSPACE</span>
+
+            <h1>
+                Your text.<br>
+                <span>Two perspectives.</span>
+            </h1>
+
+            <p>
+                Paste your content, choose your preferred summary length
+                and generate both summaries together.
+            </p>
+
+        </section>
+
+
+        <!-- Text input -->
+        <section class="input-panel">
+
+            <div class="panel-heading">
+
+                <div>
+                    <span class="panel-label">01 / INPUT</span>
+                    <h2>Your original text</h2>
+                </div>
+
+                <span class="word-counter" id="wordCounter">
+                    0 / 1000 words
+                </span>
+
+            </div>
+
+
+                        <textarea
+                id="originalText"
+                placeholder="Paste your article, email, report, research paper or any other text here..."
+                aria-label="Enter text to summarise"
+            ></textarea>
+
+
+            <div class="input-footer">
+
+                <span id="inputMessage">
+                    Maximum 1,000 words
+                </span>
+
+                <button type="button" id="clearButton" class="clear-button">
+                    Clear text
+                </button>
+
+            </div>
+
+
+            <div class="length-selector">
+
+                <div>
+                    <span class="panel-label">02 / PREFERENCE</span>
+                    <h3>Summary length</h3>
+                </div>
+
+                <div class="length-options" id="lengthOptions">
+
+                    <label class="length-option">
+                        <input type="radio" name="summaryLength" value="short">
+                        <span>Short</span>
+                    </label>
+
+                    <label class="length-option">
+                        <input type="radio" name="summaryLength" value="medium" checked>
+                        <span>Medium</span>
+                    </label>
+
+                    <label class="length-option">
+                        <input type="radio" name="summaryLength" value="detailed">
+                        <span>Detailed</span>
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <button type="button" id="generateButton" class="generate-button">
+                Generate both summaries <span>→</span>
+            </button>
+
+            <p class="workspace-message" id="workspaceMessage"
+                role="status" aria-live="polite"></p>
+
+        </section>
+
+
+        <!-- Summary outputs -->
+        <section class="results-section" id="resultsSection">
+
+            <div class="results-heading">
+
+                <div>
+                    <span class="panel-label">03 / YOUR RESULTS</span>
+                    <h2>Two summaries. One source.</h2>
+                </div>
+
+                <span class="results-status" id="resultsStatus">
+                    Waiting for your text
+                </span>
+
+            </div>
+
+
+            <div class="results-grid">
+
+                <!-- Abstractive output -->
+                <article class="result-card abstractive-result">
+
+                    <div class="result-card-heading">
+
+                        <div>
+                            <span class="result-icon">✦</span>
+                            <h3>Abstractive Summary</h3>
+                        </div>
+
+                        <span class="result-type">Meaning-based</span>
+
+                    </div>
+
+                    <div class="result-content" id="abstractiveOutput"
+                        aria-live="polite">
+                        <p>
+                            Your abstractive summary will appear here
+                            after you generate your summaries.
+                        </p>
+                    </div>
+
+                    <div class="result-footer">
+
+                        <span id="abstractiveStats">0 words</span>
+
+                        <button type="button" class="copy-button"
+                            id="copyAbstractive">
+                            Copy summary
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Extractive output -->
+                <article class="result-card extractive-result">
+
+                    <div class="result-card-heading">
+
+                        <div>
+                            <span class="result-icon">▤</span>
+                            <h3>Extractive Summary</h3>
+                        </div>
+
+                        <span class="result-type">Original wording</span>
+
+                    </div>
+
+                    <div class="result-content" id="extractiveOutput"
+                        aria-live="polite">
+                        <p>
+                            Your extractive summary will appear here
+                            after you generate your summaries.
+                        </p>
+                    </div>
+
+                    <div class="result-footer">
+
+                        <span id="extractiveStats">0 words</span>
+
+                        <button type="button" class="copy-button"
+                            id="copyExtractive">
+                            Copy summary
+                        </button>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Workspace footer -->
+    <footer class="footer workspace-footer">
+
+        <div class="footer-bottom">
+            <span>© 2026 SUMMORA. All rights reserved.</span>
+            <a href="index.html">Back to Homepage ↑</a>
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
+
