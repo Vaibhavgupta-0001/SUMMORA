@@ -1,42 +1,132 @@
 
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+import torch
+from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
 
-  <defs>
-    <linearGradient id="branchGradient" x1="20" y1="80" x2="80" y2="20" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#9254E8"/>
-      <stop offset="50%" stop-color="#ED55A5"/>
-      <stop offset="100%" stop-color="#398EEA"/>
-    </linearGradient>
+MODEL_NAME = "google/flan-t5-small"
 
-    <linearGradient id="leftGradient" x1="20" y1="20" x2="45" y2="45" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFB45E"/>
-      <stop offset="100%" stop-color="#ED55A5"/>
-    </linearGradient>
+tokenizer = None
+model = None
 
-    <linearGradient id="rightGradient" x1="55" y1="45" x2="85" y2="15" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#9254E8"/>
-      <stop offset="100%" stop-color="#398EEA"/>
-    </linearGradient>
-  </defs>
 
-  <!-- Central input branching into two outputs -->
-  <path
-    d="M50 76 V53 C50 46 45 42 39 36 L25 22
-       M50 53 C50 46 55 42 61 36 L75 22"
-    stroke="url(#branchGradient)"
-    stroke-width="7"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
+def load_model():
+    global tokenizer, model
 
-  <!-- Input node -->
-  <circle cx="50" cy="79" r="10" fill="#9254E8"/>
+    if model is None:
+        torch.set_num_threads(2)
 
-  <!-- Output nodes -->
-  <circle cx="22" cy="19" r="10" fill="url(#leftGradient)"/>
-  <circle cx="78" cy="19" r="10" fill="url(#rightGradient)"/>
+        tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
 
-  <!-- Small central highlight -->
-  <circle cx="50" cy="53" r="5" fill="#ED55A5"/>
+        model = AutoModelForSeq2SeqLM.from_pretrained(
+            MODEL_NAME
+        )
 
-</svg>
+        model.eval()
+
+    return tokenizer, model
+
+
+def split_into_chunks(text, tokenizer, chunk_size=400):
+    token_ids = tokenizer.encode(
+        text,
+        add_special_tokens=False
+    )
+
+    chunks = []
+
+    for i in range(0, len(token_ids), chunk_size):
+        chunk_ids = token_ids[i:i + chunk_size]
+
+        chunk_text = tokenizer.decode(
+            chunk_ids,
+            skip_special_tokens=True
+        )
+
+        if chunk_text.strip():
+            chunks.append(chunk_text)
+
+    return chunks
+
+
+def get_summary_length(length):
+    lengths = {
+        "short": 45,
+        "medium": 80,
+        "detailed": 120
+    }
+
+    return lengths.get(length, 80)
+
+
+def generate_summary(text, tokenizer, model, length):
+    prompt = (
+        "Summarize the following text clearly and accurately. "
+        "Preserve its important information:\n\n"
+        + text
+    )
+
+    inputs = tokenizer(
+        prompt,
+        return_tensors="pt",
+        truncation=True,
+        max_length=480
+    )
+
+    max_tokens = get_summary_length(length)
+
+    with torch.inference_mode():
+        output = model.generate(
+            **inputs,
+            max_new_tokens=max_tokens,
+            num_beams=2,
+            do_sample=False,
+            early_stopping=True
+        )
+
+    return tokenizer.decode(
+        output[0],
+        skip_special_tokens=True
+    ).strip()
+
+
+def summarize_abstractive(text, length="medium"):
+    if not isinstance(text, str) or not text.strip():
+        raise ValueError("Please provide valid text.")
+
+    if length not in ["short", "medium", "detailed"]:
+        raise ValueError("Invalid summary length.")
+
+    if len(text.split()) > 1000:
+        raise ValueError("Text cannot exceed 1000 words.")
+
+    tokenizer, model = load_model()
+
+    chunks = split_into_chunks(text, tokenizer)
+
+    if not chunks:
+        raise ValueError("Unable to process the provided text.")
+
+    summaries = []
+
+    for chunk in chunks:
+        summary = generate_summary(
+            chunk,
+            tokenizer,
+            model,
+            length
+        )
+
+        if summary:
+            summaries.append(summary)
+
+    combined_summary = " ".join(summaries)
+
+    if len(summaries) > 1:
+        final_summary = generate_summary(
+            combined_summary,
+            tokenizer,
+            model,
+            length
+        )
+        return final_summary
+
+    return combined_summary
