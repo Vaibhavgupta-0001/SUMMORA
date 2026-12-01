@@ -21,15 +21,10 @@ app.config["MAX_CONTENT_LENGTH"] = 1 * 1024 * 1024
 
 
 # Import both summarisation engines.
-try:
-    from models.extractive import summarize_extractive
-    from models.abstractive import summarize_abstractive
 
-except ModuleNotFoundError:
-    # Also supports the older arrangement where Python files
-    # are kept in the project's root directory.
-    from extractive import summarize_extractive
-    from abstractive import summarize_abstractive
+from models.extractive import summarize_extractive
+from models.abstractive import summarize_abstractive
+
 
 
 # --------------------------------
