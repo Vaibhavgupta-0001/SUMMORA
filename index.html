@@ -1,0 +1,579 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SUMMORA — Read Less. Understand More.</title>
+
+    <meta name="description"
+        content="Understand lengthy text faster with SUMMORA. Generate both abstractive and extractive summaries in one place.">
+
+    <meta name="theme-color" content="#f8f7ff">
+
+    <!-- Inter font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- JavaScript -->
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="header">
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                <img src="images/logo.svg" alt="Summora logo">
+                SUMMORA
+            </a>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#methods">Methods</a>
+                <a href="#about">About</a>
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How it works</a>
+                <a href="summarizer.html" class="nav-button">Try Summora <span>↗</span></a>
+            </div>
+
+            <div class="nav-actions">
+
+                <button class="theme-toggle" id="themeToggle"
+                    aria-label="Switch colour theme">
+                    <span class="theme-icon">☼</span>
+                </button>
+
+                <button class="menu-toggle" id="menuToggle"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="navLinks">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+            </div>
+
+        </nav>
+    </header>
+
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+
+            <div class="hero-background"></div>
+
+            <div class="hero-content">
+
+                <div class="hero-text">
+
+                    <span class="hero-label">
+                        <span class="label-dot"></span>
+                        A smarter way to understand text
+                    </span>
+
+                    <h1>
+                        Read less.<br>
+                        <span>Understand more.</span>
+                    </h1>
+
+                    <p>
+                        Long articles, research papers, reports or everyday text.
+                        SUMMORA turns lengthy content into clear, meaningful
+                        summaries without losing what matters.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="summarizer.html" class="primary-button">
+                            Start summarising <span>→</span>
+                        </a>
+
+                        <a href="#methods" class="secondary-button">
+                            Explore the methods
+                        </a>
+                    </div>
+
+                    <div class="hero-note">
+                        <span>✦</span>
+                        Two summarisation methods. One simple experience.
+                    </div>
+
+                </div>
+
+
+                <!-- Visual illustration of the two outputs -->
+                <div class="hero-visual">
+
+                    <div class="original-card">
+
+                        <div class="card-label">
+                            <span class="dot purple-dot"></span>
+                            Original text
+                        </div>
+
+                        <div class="text-lines">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span class="short-line"></span>
+                            <span></span>
+                        </div>
+
+                        <div class="original-footer">
+                            <span>Long-form content</span>
+                            <span>•••</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="branch-lines">
+                        <div class="branch-line left-branch"></div>
+                        <div class="branch-line right-branch"></div>
+                    </div>
+
+
+                    <div class="summary-preview">
+
+                        <div class="preview-card abstractive-preview">
+
+                            <div class="preview-heading">
+                                <span class="preview-icon">✦</span>
+                                Abstractive
+                            </div>
+
+                            <p>
+                                Understand the meaning and express
+                                the main ideas in new words.
+                            </p>
+
+                            <span class="preview-tag">Meaning-based</span>
+
+                        </div>
+
+
+                        <div class="preview-card extractive-preview">
+
+                            <div class="preview-heading">
+                                <span class="preview-icon">▤</span>
+                                Extractive
+                            </div>
+
+                            <p>
+                                Select the most important sentences
+                                directly from the original text.
+                            </p>
+
+                            <span class="preview-tag">Original wording</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="hero-bottom">
+                <span>ONE INPUT</span>
+                <span class="hero-bottom-line"></span>
+                <span>TWO SUMMARIES</span>
+            </div>
+
+        </section>
+
+
+        <!-- Summarisation Methods -->
+        <section class="methods section-padding" id="methods">
+
+            <div class="section-heading">
+
+                <span class="section-tag">THE TWO APPROACHES</span>
+
+                <h2>
+                    Two ways to summarise.<br>
+                    <span>One clear understanding.</span>
+                </h2>
+
+                <p>
+                    Every text has something important to say.
+                    Choose how you want to discover it.
+                </p>
+
+            </div>
+
+
+            <div class="method-cards">
+
+                <!-- Abstractive Card -->
+                <article class="method-card abstractive-card">
+
+                    <div class="method-top">
+                        <span class="method-icon">✦</span>
+                        <span class="method-number">01 / 02</span>
+                    </div>
+
+                    <h3>Abstractive Summary</h3>
+
+                    <p class="method-description">
+                        Understands the meaning of the original content
+                        and creates a shorter version using new words
+                        while preserving the main ideas.
+                    </p>
+
+                    <div class="method-example">
+
+                        <span class="example-label">THE IDEA</span>
+
+                        <p>
+                            Original information is understood,
+                            combined and rewritten in a concise form.
+                        </p>
+
+                    </div>
+
+                    <div class="method-bottom">
+                        <span>Meaning over wording</span>
+                        <span>↗</span>
+                    </div>
+
+                </article>
+
+
+                <!-- Extractive Card -->
+                <article class="method-card extractive-card">
+
+                    <div class="method-top">
+                        <span class="method-icon">▤</span>
+                        <span class="method-number">02 / 02</span>
+                    </div>
+
+                    <h3>Extractive Summary</h3>
+
+                    <p class="method-description">
+                        Identifies the most important sentences in the
+                        original content and selects them to create
+                        a shorter version without paraphrasing.
+                    </p>
+
+                    <div class="method-example">
+
+                        <span class="example-label">THE IDEA</span>
+
+                        <p>
+                            Important original sentences are selected
+                            and retained in their original wording.
+                        </p>
+
+                    </div>
+
+                    <div class="method-bottom">
+                        <span>Original wording preserved</span>
+                        <span>↗</span>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- About Section -->
+        <section class="about section-padding" id="about">
+
+            <div class="about-content">
+
+                <div class="about-text">
+
+                    <span class="section-tag">WHY SUMMORA?</span>
+
+                    <h2>
+                        Less time reading.<br>
+                        <span>More time understanding.</span>
+                    </h2>
+
+                    <p>
+                        Important information is often buried inside
+                        lengthy documents. Finding the main ideas can
+                        take more time than understanding them.
+                    </p>
+
+                    <p>
+                        SUMMORA makes this easier by offering two
+                        complementary approaches to summarisation.
+                        Get a meaning-based summary and an original
+                        sentence-based summary from the same text.
+                    </p>
+
+                    <a href="summarizer.html" class="text-link">
+                        Experience SUMMORA <span>→</span>
+                    </a>
+
+                </div>
+
+
+                <div class="about-visual">
+
+                    <div class="about-circle circle-one"></div>
+                    <div class="about-circle circle-two"></div>
+
+                    <div class="about-center">
+                        <img src="images/logo.svg" alt="">
+                        <span>SUMMORA</span>
+                        <small>One text. Two perspectives.</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Features Section -->
+        <section class="features section-padding" id="features">
+
+            <div class="section-heading">
+
+                <span class="section-tag">MADE TO KEEP IT SIMPLE</span>
+
+                <h2>
+                    Everything important.<br>
+                    <span>Nothing unnecessary.</span>
+                </h2>
+
+                <p>
+                    A straightforward summarisation experience
+                    focused on what actually matters.
+                </p>
+
+            </div>
+
+
+            <div class="feature-grid">
+
+                <article class="feature-card">
+
+                    <span class="feature-icon purple-icon">✦</span>
+
+                    <h3>Two summaries</h3>
+
+                    <p>
+                        Get abstractive and extractive summaries
+                        from one input.
+                    </p>
+
+                </article>
+
+
+                <article class="feature-card">
+
+                    <span class="feature-icon blue-icon">↕</span>
+
+                    <h3>Adjustable length</h3>
+
+                    <p>
+                        Choose Short, Medium or Detailed
+                        according to your needs.
+                    </p>
+
+                </article>
+
+
+                <article class="feature-card">
+
+                    <span class="feature-icon pink-icon">▤</span>
+
+                    <h3>Easy to copy</h3>
+
+                    <p>
+                        Copy either summary separately
+                        whenever you need it.
+                    </p>
+
+                </article>
+
+
+                <article class="feature-card">
+
+                    <span class="feature-icon orange-icon">⌁</span>
+
+                    <h3>Versatile text support</h3>
+
+                    <p>
+                        Summarise articles, emails, reports,
+                        research papers and more.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- How It Works -->
+        <section class="how-it-works section-padding" id="how-it-works">
+
+            <div class="section-heading">
+
+                <span class="section-tag">THREE SIMPLE STEPS</span>
+
+                <h2>
+                    From lengthy text<br>
+                    <span>to clear summaries.</span>
+                </h2>
+
+                <p>
+                    No complicated process. Just add your text
+                    and let SUMMORA do the rest.
+                </p>
+
+            </div>
+
+
+            <div class="steps-grid">
+
+                <article class="step-card">
+
+                    <span class="step-number">01</span>
+                    <span class="step-icon">▤</span>
+
+                    <h3>Paste your text</h3>
+
+                    <p>
+                        Add the content you want to understand
+                        in the summarisation workspace.
+                    </p>
+
+                </article>
+
+
+                <article class="step-card">
+
+                    <span class="step-number">02</span>
+                    <span class="step-icon">↕</span>
+
+                    <h3>Choose the length</h3>
+
+                    <p>
+                        Select Short, Medium or Detailed
+                        according to your preference.
+                    </p>
+
+                </article>
+
+
+                <article class="step-card">
+
+                    <span class="step-number">03</span>
+                    <span class="step-icon">✧</span>
+
+                    <h3>Get both summaries</h3>
+
+                    <p>
+                        Generate two different summaries
+                        and copy the one you need.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Final Call To Action -->
+        <section class="final-cta">
+
+            <div class="cta-content">
+
+                <span class="section-tag">YOUR TEXT, SIMPLIFIED</span>
+
+                <h2>
+                    Ready to understand<br>
+                    <span>more with less?</span>
+                </h2>
+
+                <p>
+                    Bring your text. Get two perspectives.
+                    Understand what matters.
+                </p>
+
+                <a href="summarizer.html" class="cta-button">
+                    Try SUMMORA <span>→</span>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="logo">
+                    <img src="images/logo.svg" alt="Summora logo">
+                    SUMMORA
+                </a>
+
+                <p>
+                    Read less. Understand more.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <div>
+                    <h4>Explore</h4>
+                    <a href="#home">Home</a>
+                    <a href="#methods">Methods</a>
+                    <a href="#features">Features</a>
+                </div>
+
+                <div>
+                    <h4>Get started</h4>
+                    <a href="summarizer.html">Summarizer</a>
+                    <a href="#how-it-works">How it works</a>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <span>© 2026 SUMMORA. All rights reserved.</span>
+
+            <span>Designed to make understanding simpler.</span>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
+
